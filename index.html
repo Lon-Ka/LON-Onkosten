@@ -1374,6 +1374,7 @@ function renderAutoOverzicht(){
     <div class="card">
       <div class="ct"><div class="ct-l"><i class="ti ti-calculator"></i>Berekening</div></div>
       <table class="straj"><thead><tr><th>Datum</th><th>Reden</th><th>Bestemming</th><th style="text-align:right">km</th><th>Carpool</th><th style="text-align:right">Bedrag</th></tr></thead><tbody>${ritRows}</tbody></table>
+      <p style="margin:8px 0;font-size:13px"><strong>Totaal dienstverplaatsingen: ${ritten.reduce((s,r)=>s+r.km,0).toFixed(1)} km, waarvan ${ritten.filter(r=>r.carpool).reduce((s,r)=>s+r.km,0).toFixed(1)} km met carpooling</strong></p>
       <div class="tbox"><div class="tl">Totale vergoeding</div><div class="ta">${fmtEur(grandEur)}</div></div>
     </div>
     <div class="card">
@@ -1469,6 +1470,9 @@ function avCardHtml(a,ctx){
     }
     if(type==='auto'&&d.ritten){
       bodyHtml+=`<table class="av-subtbl"><thead><tr><th>Datum</th><th>Reden</th><th>Bestemming</th><th style="text-align:right">km</th><th>Carpool</th></tr></thead><tbody>${d.ritten.map(r=>`<tr><td>${r.datum||'—'}</td><td>${r.reden||'—'}</td><td>${r.bestemming||'—'}</td><td style="text-align:right">${r.km.toFixed(1)}</td><td>${r.carpool?'Ja':'Nee'}</td></tr>`).join('')}</tbody></table>`;
+      const _km=d.ritten.reduce((s,r)=>s+(parseFloat(r.km)||0),0);
+      const _cpKm=d.ritten.filter(r=>r.carpool).reduce((s,r)=>s+(parseFloat(r.km)||0),0);
+      bodyHtml+=`<div style="font-size:12px;font-weight:600;margin-top:6px">Totaal ${_km.toFixed(1)} km, waarvan ${_cpKm.toFixed(1)} km met carpooling</div>`;
     }
   }catch(e){}
 
