@@ -8,7 +8,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
 <style>
-:root{--a:#1A4E8E;--al:#E8EFF8;--at:#0D3260;--ab:#C4D4EE;--a2:#6B3FA0;--al2:#F3EDFC;--a3:#B85000;--al3:#FEF3E8}
+:root{--a:#1F4E79;--al:#E8EEF7;--at:#12365A;--ab:#C3D4EC;--a2:#6B3FA0;--al2:#F3EDFC;--a3:#B85000;--al3:#FEF3E8}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#F8F7F4;color:#1A1A18;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;min-height:100vh}
 /* LOADING / LOGIN */
@@ -146,7 +146,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--a);box-s
 /* AANVRAAG CARDS (directeur/secretariaat) */
 .av-card{border:1px solid #E8E5DC;border-radius:12px;margin-bottom:.75rem;overflow:hidden;background:white}
 .av-card.gdk{border-color:var(--ab);background:var(--al)}
-.av-card.vrw{border-color:#C4D4EE;background:#E8EFF8}.av-card.afg{border-color:#FCA5A5;background:#FEF2F2}
+.av-card.vrw{border-color:#C3D4EC;background:#E8EEF7}.av-card.afg{border-color:#FCA5A5;background:#FEF2F2}
 .av-hdr{display:flex;align-items:center;justify-content:space-between;padding:14px;gap:10px;flex-wrap:wrap;cursor:pointer}
 .av-naam{font-size:15px;font-weight:600}
 .av-meta{font-size:12px;color:#888;margin-top:3px}
@@ -167,8 +167,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--a);box-s
 .chk{width:20px;height:20px;border:2px solid #CCC;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .15s;background:white}
 .chk.on{background:var(--a2);border-color:var(--a2)}
 .badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:12px;font-size:11px;font-weight:600}
-.badge.fiets{background:#E8F4EE;color:#0F4A27}.badge.ov{background:#EEF4FE;color:#1A4E8E}.badge.auto{background:#FEF3E8;color:#7A3200}
-.badge.ind{background:#FEF3E8;color:#B85000}.badge.gdk{background:var(--al);color:var(--at)}.badge.vrw{background:#EEF4FE;color:#1A4E8E}.badge.afg{background:#FEE2E2;color:#B91C1C}
+.badge.fiets{background:#E8F4EE;color:#0F4A27}.badge.ov{background:#EEF4FE;color:#1F4E79}.badge.auto{background:#FEF3E8;color:#7A3200}
+.badge.ind{background:#FEF3E8;color:#B85000}.badge.gdk{background:var(--al);color:var(--at)}.badge.vrw{background:#EEF4FE;color:#1F4E79}.badge.afg{background:#FEE2E2;color:#B91C1C}
 /* OVERVIEW TABLE (secretariaat) */
 .ovtbl{width:100%;border-collapse:collapse;font-size:13px}
 .ovtbl th{text-align:left;padding:8px;border-bottom:2px solid #EEE;font-size:11px;font-weight:700;color:#999;text-transform:uppercase}
@@ -221,7 +221,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--a);box-s
 .bewijs-item span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bewijs-item .bx{background:none;border:none;cursor:pointer;color:#AAA;padding:0;font-size:13px;line-height:1;flex-shrink:0}
 .bewijs-item .bx:hover{color:#B91C1C}
-.bewijs-dl{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;background:#EEF4FE;border:1px solid #C8DAFB;border-radius:12px;font-size:11px;color:#1A4E8E;cursor:pointer;text-decoration:none;margin:2px}
+.bewijs-dl{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;background:#EEF4FE;border:1px solid #C8DAFB;border-radius:12px;font-size:11px;color:#1F4E79;cursor:pointer;text-decoration:none;margin:2px}
 .bewijs-dl:hover{background:#C8DAFB}
 .uploading{opacity:.6;pointer-events:none}
 </style>
@@ -1235,7 +1235,7 @@ async function indienOv(){
     const {park:pk,ov:ov_r,m:ov_m,y:ov_y,nm:ov_nm,tot:ov_tot}=S.ovCurrent||{};
     if(ov_nm){
       const html_ov=`<div style="font-family:Arial,sans-serif;font-size:13px;max-width:700px;padding:10px">
-        <div style="background:#1A4E8E;color:white;padding:14px;border-radius:8px;margin-bottom:12px">
+        <div style="background:#1F4E79;color:white;padding:14px;border-radius:8px;margin-bottom:12px">
           <div style="font-size:16px;font-weight:700">Aangifte OV & Parkeer — ${CONFIG.campus}</div>
           <div style="font-size:12px;opacity:.8">${MND[ov_m||0]} ${ov_y||''}</div>
         </div>
